@@ -167,6 +167,18 @@ h2{color:var(--akzent);margin:10px 0 12px}
 .beweis-zeile{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;font-size:22px}
 .beweis-zeile .vor{min-width:120px;color:var(--grau)}
 .eingabe{font:inherit;font-size:22px;padding:8px 12px;border:3px solid #c9d3e0;border-radius:12px;width:240px;max-width:100%}
+.rswort{font-size:46px;font-weight:bold;text-align:center;margin:18px 0 8px;letter-spacing:1px}
+.rswort .slot{display:inline-block;min-width:1.3em;border-bottom:4px solid var(--blau);color:var(--blau);background:#e8f0fc;border-radius:8px 8px 0 0;margin:0 2px}
+.rswort .slot.ok{color:var(--gruen);border-color:var(--gruen);background:#dff3e5}
+.rswahl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.rswahl button{min-width:110px;height:80px;font-family:inherit;font-size:36px;font-weight:bold;border:3px solid #ddd;border-radius:16px;background:#fff;cursor:pointer}
+.rswahl button.falsch{border-color:var(--rot);background:#fbe1e0}
+.rswahl button.richtig{border-color:var(--gruen);background:#dff3e5}
+.gk.weg{opacity:.45;cursor:default}
+.dk{font:inherit;font-size:24px;width:100%;box-sizing:border-box;padding:10px 12px;border:3px solid #c9d3e0;border-radius:12px}
+.dkvergleich{font-size:24px;line-height:1.9;margin:10px 0}
+.dkvergleich span{padding:1px 5px;border-radius:6px;margin-right:4px}
+.dkvergleich .ok{background:#dff3e5} .dkvergleich .nein{background:#fbe1e0;text-decoration:line-through}
 .eingabe.ok{border-color:var(--gruen);background:#dff3e5} .eingabe.falsch{border-color:var(--rot);background:#fbe1e0}
 .chip.falsch{border-color:var(--rot);background:#fbe1e0;color:var(--rot)}
 /* Schreiben */
@@ -958,6 +970,120 @@ const INHALTE = [
 },
 {
   id: "strategien", titel: "Rechtschreib-Strategien", icon: "✏️",
+  luecken: [
+    { w: "der Ausflu_", o: ["g", "k"], r: "g", tipp: "Verlängern: die Ausflüge → der Ausflug" },
+    { w: "der Ber_", o: ["g", "k"], r: "g", tipp: "Verlängern: die Berge → der Berg" },
+    { w: "der Hun_", o: ["d", "t"], r: "d", tipp: "Verlängern: die Hunde → der Hund" },
+    { w: "der Kor_", o: ["b", "p"], r: "b", tipp: "Verlängern: die Körbe → der Korb" },
+    { w: "der Wal_", o: ["d", "t"], r: "d", tipp: "Verlängern: die Wälder → der Wald" },
+    { w: "der Zu_", o: ["g", "k"], r: "g", tipp: "Verlängern: die Züge → der Zug" },
+    { w: "das Kin_", o: ["d", "t"], r: "d", tipp: "Verlängern: die Kinder → das Kind" },
+    { w: "gel_", o: ["b", "p"], r: "b", tipp: "Verlängern: das gelbe Auto → gelb" },
+    { w: "klu_", o: ["g", "k"], r: "g", tipp: "Verlängern: ein kluges Kind → klug" },
+    { w: "run_", o: ["d", "t"], r: "d", tipp: "Verlängern: der runde Ball → rund" },
+    { w: "das Pfer_", o: ["d", "t"], r: "d", tipp: "Verlängern: die Pferde → das Pferd" },
+    { w: "der Die_", o: ["b", "p"], r: "b", tipp: "Verlängern: die Diebe → der Dieb" },
+    { w: "der Schran_", o: ["g", "k"], r: "k", tipp: "Verlängern: die Schränke → der Schrank" },
+    { w: "das Fahrra_", o: ["d", "t"], r: "d", tipp: "Verlängern: die Fahrräder → das Fahrrad" },
+    { w: "der Aben_", o: ["d", "t"], r: "d", tipp: "Verlängern: die Abende → der Abend" },
+    { w: "er fra_t", o: ["g", "k"], r: "g", tipp: "Verlängern: fragen → er fragt" },
+    { w: "er stei_t", o: ["g", "k"], r: "g", tipp: "Verlängern: steigen → er steigt" },
+    { w: "das Zel_", o: ["d", "t"], r: "t", tipp: "Verlängern: die Zelte → das Zelt" },
+    { w: "kal_", o: ["d", "t"], r: "t", tipp: "Verlängern: kälter → kalt" },
+    { w: "der Freun_", o: ["d", "t"], r: "d", tipp: "Verlängern: die Freunde → der Freund" },
+    { w: "die B_ume", o: ["äu", "eu"], r: "äu", tipp: "Ableiten: der Baum → die Bäume" },
+    { w: "die H_user", o: ["äu", "eu"], r: "äu", tipp: "Ableiten: das Haus → die Häuser" },
+    { w: "die M_use", o: ["äu", "eu"], r: "äu", tipp: "Ableiten: die Maus → die Mäuse" },
+    { w: "l_uten", o: ["äu", "eu"], r: "äu", tipp: "Ableiten: laut → läuten" },
+    { w: "die Gl_ser", o: ["ä", "e"], r: "ä", tipp: "Ableiten: das Glas → die Gläser" },
+    { w: "die L_nder", o: ["ä", "e"], r: "ä", tipp: "Ableiten: das Land → die Länder" },
+    { w: "die B_lle", o: ["ä", "e"], r: "ä", tipp: "Ableiten: der Ball → die Bälle" },
+    { w: "die _pfel", o: ["Ä", "E"], r: "Ä", tipp: "Ableiten: der Apfel → die Äpfel" },
+    { w: "w_rmer", o: ["ä", "e"], r: "ä", tipp: "Ableiten: warm → wärmer" },
+    { w: "er f_hrt", o: ["ä", "e"], r: "ä", tipp: "Ableiten: fahren → er fährt" },
+    { w: "das G_ld", o: ["ä", "e"], r: "e", tipp: "Es gibt kein verwandtes Wort mit a → das Geld" },
+    { w: "f_hlen", o: ["ä", "e"], r: "e", tipp: "Es gibt kein verwandtes Wort mit a → fehlen" },
+    { w: "der B_sen", o: ["ä", "e"], r: "e", tipp: "Es gibt kein verwandtes Wort mit a → der Besen" },
+    { w: "das F_uer", o: ["äu", "eu"], r: "eu", tipp: "Es gibt kein verwandtes Wort mit au → das Feuer" },
+    { w: "h_ute", o: ["äu", "eu"], r: "eu", tipp: "Es gibt kein verwandtes Wort mit au → heute" },
+    { w: "die L_ute", o: ["äu", "eu"], r: "eu", tipp: "Es gibt kein verwandtes Wort mit au → die Leute" },
+    { w: "die So_e", o: ["n", "nn"], r: "nn", tipp: "Schwingen: Son-ne. Nach einem kurzen Vokal kommen oft zwei gleiche Mitlaute." },
+    { w: "die Mu_er", o: ["t", "tt"], r: "tt", tipp: "Schwingen: Mut-ter. Kurzes u → tt" },
+    { w: "der Lö_el", o: ["f", "ff"], r: "ff", tipp: "Schwingen: Löf-fel. Kurzes ö → ff" },
+    { w: "die Pu_e", o: ["p", "pp"], r: "pp", tipp: "Schwingen: Pup-pe. Kurzes u → pp" },
+    { w: "der Te_er", o: ["l", "ll"], r: "ll", tipp: "Schwingen: Tel-ler. Kurzes e → ll" },
+    { w: "der Ha_er", o: ["m", "mm"], r: "mm", tipp: "Schwingen: Ham-mer. Kurzes a → mm" },
+    { w: "die Ka_e", o: ["z", "tz"], r: "tz", tipp: "Schwingen: Kat-ze. Nach kurzem Vokal schreibt man tz." },
+    { w: "die De_e", o: ["k", "ck"], r: "ck", tipp: "Schwingen: De-cke. Nach kurzem Vokal schreibt man ck." },
+    { w: "der Zu_er", o: ["k", "ck"], r: "ck", tipp: "Schwingen: Zu-cker. Nach kurzem Vokal schreibt man ck." },
+    { w: "der Ha_en", o: ["k", "ck"], r: "k", tipp: "Schwingen: Ha-ken. Das a ist lang → nur k." },
+    { w: "der Ha_e", o: ["s", "ss"], r: "s", tipp: "Schwingen: Ha-se. Das a ist lang → nur s." },
+    { w: "die Ta_e", o: ["s", "ss"], r: "ss", tipp: "Schwingen: Tas-se. Das a ist kurz → ss." },
+    { w: "das L_d", o: ["ie", "i"], r: "ie", tipp: "Langes i → meistens ie: das Lied" },
+    { w: "das Sp_l", o: ["ie", "i"], r: "ie", tipp: "Langes i → meistens ie: das Spiel" },
+    { w: "die B_ne", o: ["ie", "i"], r: "ie", tipp: "Langes i → meistens ie: die Biene" },
+    { w: "die W_se", o: ["ie", "i"], r: "ie", tipp: "Langes i → meistens ie: die Wiese" },
+    { w: "der T_ger", o: ["ie", "i"], r: "i", tipp: "Merkwort! Der Tiger schreibt man nur mit i." },
+    { w: "die K_ste", o: ["ie", "i"], r: "i", tipp: "Kurzes i → nur i: die Kis-te" },
+    { w: "der _ogel", o: ["V", "F"], r: "V", tipp: "Merkwort mit V: der Vogel" },
+    { w: "der _ater", o: ["V", "F"], r: "V", tipp: "Merkwort mit V: der Vater" },
+    { w: "der _rosch", o: ["V", "F"], r: "F", tipp: "Die meisten Wörter schreibt man mit F. Nur die V-Wörter muss ich mir merken." },
+    { w: "_oll", o: ["v", "f"], r: "v", tipp: "Merkwort mit v: voll" },
+    { w: "_ier", o: ["v", "f"], r: "v", tipp: "Merkwort mit v: vier" },
+    { w: "_aken", o: ["qu", "kw"], r: "qu", tipp: "Merkwort mit qu: quaken" }
+  ],
+  fehler: [
+    { s: "Theo fehrt mit seinem Skateboard.", f: "fehrt", r: "fährt", tipp: "Ableiten: fahren → er fährt" },
+    { s: "Wir spielen heute Memori.", f: "Memori", r: "Memory", tipp: "Merkwort: Memory" },
+    { s: "Mein Fahrrat ist ganz neu.", f: "Fahrrat", r: "Fahrrad", tipp: "Verlängern: die Fahrräder → das Fahrrad" },
+    { s: "Linda spielt Trompte.", f: "Trompte", r: "Trompete", tipp: "Schwingen: Trom-pe-te" },
+    { s: "Wir gehen heute ins Schwimm Bad.", f: "Schwimm Bad", r: "Schwimmbad", tipp: "Zerlegen: Schwimm + Bad → das Schwimmbad (zusammen)" },
+    { s: "Lisa singt im chor.", f: "chor", r: "Chor", tipp: "Groß oder klein: der Chor ist ein Nomen → groß" },
+    { s: "Am Abent sitzt Carlo auf dem Sofa.", f: "Abent", r: "Abend", tipp: "Verlängern: die Abende → der Abend" },
+    { s: "Er schlägt in einem Sach Buch nach.", f: "Sach Buch", r: "Sachbuch", tipp: "Zerlegen: Sach + Buch → das Sachbuch (zusammen)" },
+    { s: "Er liest etwas über frösche.", f: "frösche", r: "Frösche", tipp: "Groß oder klein: die Frösche → Nomen groß" },
+    { s: "Erstaunt brichtet er seiner Oma.", f: "brichtet", r: "berichtet", tipp: "Schwingen: be-rich-tet" },
+    { s: "Je wermer es wird, desto lauter singen die Vögel.", f: "wermer", r: "wärmer", tipp: "Ableiten: warm → wärmer" },
+    { s: "Die Frösche kwaken laut.", f: "kwaken", r: "quaken", tipp: "Merkwort: quaken mit qu" },
+    { s: "An den Bäumen hängen Epfel.", f: "Epfel", r: "Äpfel", tipp: "Ableiten: der Apfel → die Äpfel" },
+    { s: "Carlo holt eine leiter.", f: "leiter", r: "Leiter", tipp: "Groß oder klein: die Leiter → Nomen groß" },
+    { s: "Er steikt auf den Baum.", f: "steikt", r: "steigt", tipp: "Verlängern: steigen → er steigt" },
+    { s: "Oben sitzt ein Fogel.", f: "Fogel", r: "Vogel", tipp: "Merkwort: Vogel mit V" },
+    { s: "Als er Carlo entdckt, fliegt er weg.", f: "entdckt", r: "entdeckt", tipp: "Schwingen: ent-deckt" },
+    { s: "Er fliegt in sein Vogel Haus.", f: "Vogel Haus", r: "Vogelhaus", tipp: "Zerlegen: Vogel + Haus → das Vogelhaus (zusammen)" },
+    { s: "Der Hunt bellt laut.", f: "Hunt", r: "Hund", tipp: "Verlängern: die Hunde → der Hund" },
+    { s: "Im Wald stehen hohe Beume.", f: "Beume", r: "Bäume", tipp: "Ableiten: der Baum → die Bäume" },
+    { s: "Mama kauft einen Korp voller Äpfel.", f: "Korp", r: "Korb", tipp: "Verlängern: die Körbe → der Korb" },
+    { s: "Heute ist es sehr kald.", f: "kald", r: "kalt", tipp: "Verlängern: kälter → kalt" },
+    { s: "Meine Muter kocht eine Suppe.", f: "Muter", r: "Mutter", tipp: "Schwingen: Mut-ter. Kurzes u → tt" },
+    { s: "Die Katse schläft auf dem Sofa.", f: "Katse", r: "Katze", tipp: "Schwingen: Kat-ze. Nach kurzem Vokal → tz" },
+    { s: "Wir singen ein schönes Lid.", f: "Lid", r: "Lied", tipp: "Langes i → meistens ie: das Lied" },
+    { s: "Der Zuk fährt in den Bahnhof.", f: "Zuk", r: "Zug", tipp: "Verlängern: die Züge → der Zug" },
+    { s: "Mein Freunt wohnt nebenan.", f: "Freunt", r: "Freund", tipp: "Verlängern: die Freunde → der Freund" },
+    { s: "Im Winter ist es kälter als im sommer.", f: "sommer", r: "Sommer", tipp: "Groß oder klein: der Sommer → Nomen groß" },
+    { s: "Die Kinder spielen auf der Wise.", f: "Wise", r: "Wiese", tipp: "Langes i → meistens ie: die Wiese" },
+    { s: "Wir trinken Tee aus einer Tase.", f: "Tase", r: "Tasse", tipp: "Schwingen: Tas-se. Kurzes a → ss" }
+  ],
+  diktat: [
+    { s: "Der Vogel sitzt im Vogelhaus." },
+    { s: "Am Abend fährt Theo mit dem Fahrrad." },
+    { s: "Die Frösche quaken im Teich." },
+    { s: "Im Winter ist es kälter als im Sommer." },
+    { s: "Mein Freund wohnt in der Bergstraße." },
+    { s: "Wir spielen heute Memory." },
+    { s: "Die Kinder schwimmen im Schwimmbad." },
+    { s: "Der Hund läuft über die Wiese." },
+    { s: "An den Bäumen hängen rote Äpfel." },
+    { s: "Lena liest ein spannendes Sachbuch." },
+    { s: "Das Pferd steht im Stall." },
+    { s: "Im Wald leben viele Mäuse." },
+    { s: "Der Korb ist voll." },
+    { s: "Linda spielt im Chor Trompete." },
+    { s: "Die Biene fliegt zur Blume." },
+    { s: "Mama kocht eine Suppe im Topf." },
+    { s: "Der Zug kommt am Abend." },
+    { s: "Die Katze trinkt aus der Tasse." }
+  ],
   karten: [
     { f: "Strategie SCHWINGEN (ω): Was weiß ich über Silben?", a: "In jeder Silbe gibt es einen Vokal, Umlaut oder Zwielaut: Bo-den, ge-hö-ren, heu-te. Ich spreche das Wort langsam in Silben." },
     { f: "Strategie VERLÄNGERN (↪): Wann hilft sie?", a: "Wenn ich nicht weiß, ob am Wortende b oder p, d oder t, g oder k steht. Ich verlängere das Wort: Korb → Körbe, er fragt → fragen, witzig → witzige." },
@@ -1167,6 +1293,12 @@ function startseite() {
       ${modus("reihenfolge()", "🔢", "Reihenfolge", "Sätze bauen, Silben und ABC ordnen", "reihen")}
       ${modus("raetsel()", "🧩", "Rätsel & Lückentext", "Fehlende Wörter finden", "raetsel")}
     </div>
+    <h2 style="margin-top:28px">✏️ Rechtschreibung üben</h2>
+    <div class="modi">
+      ${modus("lueckenUeben()", "🔤", "Buchstaben einsetzen", "g oder k? ä oder e? ie oder i? Mit Strategie-Tipp")}
+      ${modus("fehlerUeben()", "🐞", "Fehler-Detektiv", "Falsches Wort finden und richtig schreiben")}
+      ${modus("diktatUeben()", "🎧", "Diktat", "Satz anhören und richtig aufschreiben")}
+    </div>
     <h2 style="margin-top:28px">3. Selber schreiben</h2>
     <div class="modi">
       ${modus("schreiben()", "✍️", "Schreibaufgaben", "Mit dem Stift ins Heft schreiben und vergleichen", "schreiben")}
@@ -1246,7 +1378,7 @@ function zeigeAufgabe() {
       <div class="feedback" id="fb"></div>
       <div class="mitte" id="weiter"></div>
     </div>`;
-  ({ quiz: zeigeQuiz, zeichen: zeigeZeichen, wortarten: zeigeWortarten, texte: zeigeWortarten, steigern: zeigeSteigern, zeit: zeigeZeit, ende: zeigeZeichen, beweise: zeigeBeweis, gross: zeigeGross })[t._a](t, document.getElementById("aufgabe"));
+  ({ quiz: zeigeQuiz, zeichen: zeigeZeichen, wortarten: zeigeWortarten, texte: zeigeWortarten, steigern: zeigeSteigern, zeit: zeigeZeit, ende: zeigeZeichen, beweise: zeigeBeweis, gross: zeigeGross, luecken: zeigeLuecke, fehler: zeigeFehler, diktat: zeigeDiktat })[t._a](t, document.getElementById("aufgabe"));
 }
 let erledigtSchon = false;
 function ergebnis(ok, text) {
@@ -1674,6 +1806,7 @@ function heute() {
       ${m("satzendeUeben()", "❗", "Punkt, ? oder !", "Satzzeichen am Satzende")}
       ${m("heuteRede()", "💬", "Wörtliche Rede", "Begleitsatz vorne und hinten")}
       ${m("heuteWortarten()", "🔍", "Wortarten erkennen", "Nomen, Verb oder Adjektiv?")}
+      ${m("rechtschreibMix()", "✏️", "Rechtschreibung", "Buchstaben einsetzen, Fehler finden, Diktat")}
     </div>`;
 }
 function redeAufgaben(n) {
@@ -1751,6 +1884,103 @@ function uebersicht() {
   <div class="mitte"><button class="btn gruen" onclick="heuteGemischt()">🎯 Jetzt üben!</button></div>`;
   window.scrollTo(0, 0);
 }
+
+/* ---------- Rechtschreib-Training ----------
+   Buchstaben einsetzen, Fehler-Detektiv und Diktat. Groß/klein zählt hier! */
+let rs = null;
+function lueckenUeben() { runde(mischen(typAlle("luecken")).slice(0, 12), "🔤 Buchstaben einsetzen", "lueckenUeben()"); }
+function fehlerUeben() { runde(mischen(typAlle("fehler")).slice(0, 8), "🐞 Fehler-Detektiv", "fehlerUeben()"); }
+function diktatUeben() { runde(mischen(typAlle("diktat")).slice(0, 6), "🎧 Diktat", "diktatUeben()"); }
+function rechtschreibMix() { runde(mischen([].concat(mischen(typAlle("luecken")).slice(0, 5), mischen(typAlle("fehler")).slice(0, 4), mischen(typAlle("diktat")).slice(0, 2))), "✏️ Rechtschreibung", "rechtschreibMix()"); }
+const rsOhne = w => w.replace(/[.,!?:;„“"]/g, "");
+function zeigeLuecke(t, box) {
+  erledigtSchon = false;
+  rs = { t, fehler: 0 };
+  box.innerHTML = `<div class="frage">Welcher Buchstabe fehlt?</div>
+    <div class="rswort" id="rsw">${esc(t.w).replace("_", '<span class="slot" id="slot">?</span>')}</div>
+    <div class="rswahl">${t.o.map((o, i) => `<button id="rso${i}" onclick="lueckeWahl(${i})">${esc(o)}</button>`).join("")}</div>
+    <p class="hinweis" style="text-align:center">Denk an die Strategien: Schwingen, Verlängern, Ableiten, Merken.</p>`;
+}
+function lueckeWahl(i) {
+  if (erledigtSchon) return;
+  const t = rs.t, b = document.getElementById("rso" + i);
+  if (t.o[i] !== t.r) { rs.fehler++; b.classList.add("falsch"); wackeln(b); return hinweis("Noch nicht. 💡 " + esc(t.tipp)); }
+  b.classList.add("richtig");
+  const sl = document.getElementById("slot"); sl.textContent = t.r; sl.classList.add("ok");
+  ergebnis(rs.fehler === 0, (rs.fehler === 0 ? "Richtig! 🎉 " : "Jetzt stimmt es! ") + t.tipp);
+}
+function zeigeFehler(t, box) {
+  erledigtSchon = false;
+  const roh = t.s.split(" "), teile = t.f.split(" "), w = [];
+  let fi = -1;
+  for (let i = 0; i < roh.length; i++) {
+    if (fi < 0 && teile.every((x, k) => rsOhne(roh[i + k] || "") === x)) { fi = w.length; w.push(roh.slice(i, i + teile.length).join(" ")); i += teile.length - 1; }
+    else w.push(roh[i]);
+  }
+  rs = { t, w, fi, fehler: 0, schritt: 1 };
+  box.innerHTML = `<div class="frage">In diesem Satz ist <b>ein</b> Wort falsch geschrieben. Tippe es an!</div>
+    <div class="satz" id="satz">${w.map((x, i) => `<button class="gk" id="fw${i}" onclick="fehlerTipp(${i})">${esc(x)}</button>`).join(" ")}</div>
+    <div id="fkorr"></div>`;
+}
+function fehlerTipp(i) {
+  if (erledigtSchon || rs.schritt !== 1) return;
+  const b = document.getElementById("fw" + i);
+  if (i !== rs.fi) { rs.fehler++; b.classList.add("weg"); wackeln(b); return hinweis("Dieses Wort ist richtig geschrieben. Such weiter! 🔎"); }
+  rs.schritt = 2; b.classList.add("falsch");
+  hinweis("Gefunden! 🔎 Jetzt schreibe das Wort richtig.", "ok");
+  document.getElementById("fkorr").innerHTML = `<div class="beweis-zeile"><span class="vor">Richtig heißt es:</span><input class="eingabe" id="fkW" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="…" onkeydown="if(event.key==='Enter')fehlerPruefen()"></div>
+    <div class="mitte" id="fpruef"><button class="btn blau" onclick="fehlerPruefen()">Prüfen</button></div>`;
+  setTimeout(() => { const e = document.getElementById("fkW"); if (e) e.focus(); }, 50);
+}
+function fehlerPruefen() {
+  if (erledigtSchon || rs.schritt !== 2) return;
+  const t = rs.t, el = document.getElementById("fkW"), ok = el.value.trim().replace(/\s+/g, " ") === t.r;
+  el.classList.toggle("ok", ok); el.classList.toggle("falsch", !ok);
+  if (ok) {
+    const b = document.getElementById("fw" + rs.fi); b.textContent = rs.w[rs.fi].replace(t.f, t.r); b.className = "gk ok";
+    document.getElementById("fpruef").innerHTML = "";
+    return ergebnis(rs.fehler === 0, (rs.fehler === 0 ? "Super! 🎉 " : "Jetzt stimmt es! ") + t.tipp);
+  }
+  rs.fehler++;
+  hinweis("Noch nicht ganz. Achte auch auf groß und klein! 💡 " + esc(t.tipp));
+  if (rs.fehler >= 2) document.getElementById("fpruef").innerHTML = `<button class="btn blau" onclick="fehlerPruefen()">Nochmal prüfen</button><button class="btn grau" onclick="fehlerLoesung()">Lösung zeigen</button>`;
+}
+function fehlerLoesung() { document.getElementById("fpruef").innerHTML = ""; document.getElementById("fkW").value = rs.t.r; ergebnis(false, "Richtig heißt es: " + rs.t.r + ". " + rs.t.tipp); }
+function zeigeDiktat(t, box) {
+  erledigtSchon = false;
+  rs = { t, fehler: 0 };
+  box.innerHTML = `<div class="frage">Diktat: ${kannVorlesen ? "Hör dir den Satz an" : "Schau dir den Satz genau an"} und schreibe ihn auf.</div>
+    <div class="mitte" style="margin-top:4px">
+      ${kannVorlesen ? `<button class="btn blau" onclick="vorlesen(rs.t.s)">🔊 Anhören</button><button class="btn blau" onclick="diktatLangsam()">🐢 Langsam</button>` : ""}
+      <button class="btn grau" onclick="diktatZeigen()">👀 Kurz zeigen</button>
+    </div>
+    <div class="satz" id="dkzeig" style="display:none;text-align:center"></div>
+    <p class="hinweis" style="margin-top:16px">Achte auf große Nomen, den Satzanfang und den Punkt am Ende!</p>
+    <input class="dk" id="dkIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Schreibe hier den Satz …" onkeydown="if(event.key==='Enter')diktatPruefen()">
+    <div class="dkvergleich" id="dkv"></div>
+    <div class="mitte" id="dkpruef"><button class="btn blau" onclick="diktatPruefen()">Prüfen</button></div>`;
+  if (kannVorlesen) setTimeout(() => vorlesen(t.s), 300);
+  setTimeout(() => document.getElementById("dkIn") && document.getElementById("dkIn").focus(), 60);
+}
+function diktatLangsam() { vorlesen(rs.t.s.split(" ").join(" ... ")); }
+function diktatZeigen() {
+  const z = document.getElementById("dkzeig"); z.textContent = rs.t.s; z.style.display = "";
+  clearTimeout(rs.uhr); rs.uhr = setTimeout(() => { if (z.isConnected && !erledigtSchon) z.style.display = "none"; }, 4000);
+}
+function diktatPruefen() {
+  if (erledigtSchon) return;
+  const soll = rs.t.s.split(" "), ist = document.getElementById("dkIn").value.trim().split(/\s+/).filter(Boolean);
+  if (!ist.length) return hinweis("Schreibe zuerst den Satz auf. ✍️");
+  const n = Math.max(soll.length, ist.length);
+  let falsch = 0, html = "";
+  for (let i = 0; i < n; i++) { const ok = ist[i] === soll[i]; if (!ok) falsch++; if (ist[i] !== undefined) html += `<span class="${ok ? "ok" : "nein"}">${esc(ist[i])}</span>`; }
+  document.getElementById("dkv").innerHTML = html;
+  if (!falsch) { document.getElementById("dkpruef").innerHTML = ""; return ergebnis(rs.fehler === 0, rs.fehler === 0 ? "Fehlerfrei! 🎉 Toll geschrieben!" : "Jetzt ist alles richtig! 👍"); }
+  rs.fehler++;
+  hinweis(`${falsch === 1 ? "Ein Wort ist" : falsch + " Wörter sind"} noch nicht richtig (rot). Verbessere sie im Feld und prüfe nochmal. Hör noch einmal hin!`);
+  if (rs.fehler >= 2) document.getElementById("dkpruef").innerHTML = `<button class="btn blau" onclick="diktatPruefen()">Nochmal prüfen</button><button class="btn grau" onclick="diktatLoesung()">Lösung zeigen</button>`;
+}
+function diktatLoesung() { document.getElementById("dkpruef").innerHTML = ""; const z = document.getElementById("dkzeig"); z.textContent = rs.t.s; z.style.display = ""; ergebnis(false, "So schreibt man den Satz: " + rs.t.s); }
 
 /* ---------- Groß oder klein? ---------- */
 let gk = null;
