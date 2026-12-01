@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Religion Lernapp</title>
+<style>
+:root{--haupt:#7b4fc9;--haupt-d:#563396;--gruen:#2e9e4f;--rot:#c8322f;--gelb:#ffd84d;--bg:#f3eefc;--akzent:#4b2a8a;--text:#2b2b2b;--grau:#777}
+*{box-sizing:border-box}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Verdana,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:20px;line-height:1.45}
+header{background:linear-gradient(90deg,#8e5fd8,#4b2a8a);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+header h1{margin:0;font-size:28px;flex:1;cursor:pointer}
+.sterne{background:rgba(255,255,255,.2);border-radius:999px;padding:6px 16px;font-weight:bold;font-size:22px}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+h2{color:var(--akzent);margin:10px 0 12px}
+.hinweis{color:var(--grau);font-size:17px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{border:3px solid var(--haupt);background:#fff;border-radius:999px;padding:8px 14px;font-size:17px;cursor:pointer;font-family:inherit}
+.chip.an{background:var(--haupt);color:#fff}
+.modi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.modus{background:#fff;border:none;border-radius:20px;padding:22px 16px;text-align:center;cursor:pointer;box-shadow:0 4px 0 var(--haupt-d),0 6px 14px rgba(0,0,0,.1);font-family:inherit;font-size:20px;transition:transform .1s}
+.modus:hover{transform:translateY(-3px)}
+.modus .ic{font-size:50px;display:block;margin-bottom:6px}
+.modus b{display:block;font-size:23px;color:var(--akzent)}
+.modus small{color:var(--grau);font-size:16px}
+.leiste{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.btn{border:none;border-radius:14px;padding:12px 20px;font-size:20px;font-family:inherit;cursor:pointer;background:var(--haupt);color:#fff;box-shadow:0 3px 0 var(--haupt-d);font-weight:bold}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--haupt-d)}
+.btn.grau{background:#ddd;color:#333;box-shadow:0 3px 0 #aaa}
+.btn.gruen{background:var(--gruen);box-shadow:0 3px 0 #1d6b34}
+.btn.rot{background:var(--rot);box-shadow:0 3px 0 #862120}
+.btn.klein{padding:8px 14px;font-size:17px}
+.fortschritt{flex:1;min-width:140px;height:16px;background:#fff;border-radius:999px;overflow:hidden;border:2px solid var(--haupt)}
+.fortschritt div{height:100%;background:var(--gruen);transition:width .3s}
+.box{background:#fff;border-radius:22px;padding:24px;box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.kapitel{font-size:15px;color:#fff;background:var(--haupt);display:inline-block;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+/* Lernzettel */
+.zettel{background:#fff;border-radius:22px;padding:22px 26px;box-shadow:0 6px 16px rgba(0,0,0,.1);margin-bottom:22px;border-top:10px solid var(--haupt)}
+.zettel h3{margin:0 0 10px;font-size:26px;color:var(--akzent)}
+.zettel ul{margin:6px 0 10px;padding-left:24px}
+.zettel li{margin:5px 0}
+.merke{background:#fff6cc;border-left:8px solid #f2b705;border-radius:12px;padding:10px 14px;margin:12px 0;font-weight:bold}
+.tab{width:100%;border-collapse:collapse;margin:8px 0;font-size:18px}
+.tab td,.tab th{border:2px solid #e3d9f5;padding:7px 10px;vertical-align:top}
+.tab th{background:#efe7fb;text-align:left}
+.farbe{display:inline-block;width:22px;height:22px;border-radius:6px;border:2px solid #999;vertical-align:middle;margin-right:6px}
+.drei{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.drei>div{border-radius:14px;padding:10px 14px}
+/* Karteikarten */
+.flip{perspective:1200px;cursor:pointer;margin:0 auto;max-width:640px}
+.flip-in{position:relative;height:300px;transition:transform .5s;transform-style:preserve-3d}
+.flip.um .flip-in{transform:rotateY(180deg)}
+.seite{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.12);font-size:25px}
+.vorne{background:#fff;border:4px solid var(--haupt)}
+.hinten{background:#eafaf0;border:4px solid var(--gruen);transform:rotateY(180deg);font-weight:bold;color:#1d6b34}
+.seite small{font-size:15px;color:var(--grau);font-weight:normal;margin-top:14px}
+.mitte{text-align:center;margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* Quiz */
+.frage{font-size:25px;font-weight:bold;margin:6px 0 18px}
+.antworten{display:grid;gap:12px}
+.antw{border:3px solid #d9cdf1;background:#fff;border-radius:16px;padding:14px 18px;font-size:21px;text-align:left;cursor:pointer;font-family:inherit}
+.antw:hover{border-color:var(--haupt)}
+.antw.richtig{background:#dff5e6;border-color:var(--gruen)}
+.antw.falsch{background:#fde2e1;border-color:var(--rot)}
+.feedback{margin-top:16px;padding:14px 18px;border-radius:14px;font-size:20px}
+.feedback.ok{background:#dff5e6}.feedback.nein{background:#fde2e1}
+.note{font-size:70px;text-align:center;margin:8px 0}
+.fehlerliste li{margin:8px 0}
+@media print{
+  header,.leiste,.keindruck{display:none!important}
+  body{background:#fff;font-size:15px}
+  .zettel{box-shadow:none;border:2px solid #bbb;border-top:8px solid #7b4fc9;page-break-inside:avoid;padding:12px 16px;margin-bottom:12px}
+  .zettel h3{font-size:20px}
+  .tab{font-size:14px}
+  main{max-width:none;padding:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 onclick="startseite()">✝️ Religion – Lernapp</h1>
+  <div class="sterne" id="sterne">⭐ 0</div>
+</header>
+<main id="app"></main>
+
+<script>
+/* ============ THEMEN ============ */
+const THEMEN = [
+ {id:"kirche",   name:"⛪ Die Kirche"},
+ {id:"konf",     name:"🤝 Evangelisch & katholisch"},
+ {id:"oekumene", name:"🏠 Ökumene"},
+ {id:"feste",    name:"🎉 Feste & Kirchenjahr"},
+ {id:"farben",   name:"🎨 Liturgische Farben"},
+ {id:"ernte",    name:"🌾 Erntedank"},
+ {id:"reform",   name:"📜 Reformationstag & Luther"},
+ {id:"toten",    name:"🕯️ Totensonntag"},
+ {id:"weih",     name:"⭐ Weihnachten"}
+];
+
+/* ============ LERNZETTEL (Zusammenfassung) ============ */
+const ZETTEL = {
+kirche:`
+<p>Die <b>Kirche</b> ist das <b>Gotteshaus</b> der Christen. Dort feiern sie den <b>Gottesdienst</b>, meistens am <b>Sonntag</b>.</p>
+<p>Im Gottesdienst wird aus der Bibel vorgelesen, man singt Lieder und betet zusammen. Er wird geleitet von einem <b>Priester</b> (katholisch) oder einem <b>Pfarrer / einer Pfarrerin</b> (evangelisch).</p>
+<table class="tab">
+<tr><th>Was?</th><th>Was ist das?</th></tr>
+<tr><td><b>Altar</b></td><td>der wichtige Tisch vorne in der Mitte</td></tr>
+<tr><td><b>Kreuz</b></td><td>Zeichen für Jesus – das wichtigste Zeichen der Christen</td></tr>
+<tr><td><b>Bibel</b></td><td>das heilige Buch, liegt auf dem Altar</td></tr>
+<tr><td><b>Kelch</b></td><td>Becher für den Wein beim Abendmahl / der Kommunion</td></tr>
+<tr><td><b>Taufbecken</b></td><td>hier werden Menschen getauft</td></tr>
+<tr><td><b>Kanzel</b></td><td>erhöhter Platz, von dort wird die <b>Predigt</b> gehalten</td></tr>
+<tr><td><b>Rednerpult</b> (Lesepult)</td><td>Pult zum Vorlesen</td></tr>
+<tr><td><b>Orgel</b></td><td>großes Musikinstrument mit Pfeifen</td></tr>
+<tr><td><b>Empore</b></td><td>das „Obergeschoss“ in der Kirche, oft steht dort die Orgel</td></tr>
+<tr><td><b>Farbige Fenster</b></td><td>bunte Bilder aus Glas</td></tr>
+<tr><td><b>Sitzbänke / Stühle</b></td><td>hier sitzen die Menschen</td></tr>
+</table>
+<div class="merke">💡 Merke: Kirche = Gotteshaus. Gottesdienst = am Sonntag.</div>`,
+
+konf:`
+<p>Menschen, die an <b>Jesus Christus</b> glauben, heißen <b>Christen</b>. In Deutschland gibt es vor allem <b>katholische</b> und <b>evangelische</b> Christen. Diese Gruppen heißt man <b>Konfessionen</b>. Evangelische Christen nennt man auch <b>Protestanten</b>.</p>
+<p><b>Warum gibt es zwei?</b> Vor etwa <b>500 Jahren</b> hat sich die Kirche <b>gespalten</b>. <b>Martin Luther</b> war mit vielem in der Kirche nicht einverstanden. Es gab großen Streit.</p>
+<table class="tab">
+<tr><th>🟢 Haben beide</th><th>🟠 Nur evangelisch</th><th>🔵 Nur katholisch</th></tr>
+<tr><td>Bibel<br>Jesus<br>Taufe<br>Vaterunser<br>Glaubensbekenntnis<br>Gebete<br>Gottesdienst<br>Weihnachten, Ostern</td>
+<td>Konfirmation<br>Martin Luther<br>Reformationstag<br>Pfarrerinnen / Pastorinnen (Frauen dürfen Pfarrerin sein)<br>Talar (schwarzes Gewand)</td>
+<td>Papst<br>Kommunion<br>Beichte<br>Weihwasser<br>Marienverehrung<br>Zölibat (Priester heiraten nicht)<br>Fronleichnam<br>Monstranz</td></tr>
+</table>
+<div class="merke">💡 Merke: Das Wichtigste haben beide gemeinsam: die <u>Bibel</u>, die <u>Taufe</u> und das <u>Vaterunser</u>.</div>`,
+
+oekumene:`
+<p><b>Ökumene</b> heißt: Evangelische und katholische Christen machen etwas <b>zusammen</b>. Sie wollen sich <b>annähern</b> und den Glauben gemeinsam <b>stärken</b>.</p>
+<ul>
+<li>Das Wort kommt aus dem <b>Griechischen</b>: <b>„Oikos“ = Haus</b> (alle wohnen in einem Haus).</li>
+<li>Beispiele für <b>ökumenische Gottesdienste</b>: Einschulungsgottesdienst, Erntedank-Gottesdienst, Weltgebetstag.</li>
+<li>Was alle verbindet: die <b>Bibel</b> und das Gebet <b>„Vaterunser“</b>.</li>
+<li>Ökumene heißt <b>nicht</b>, dass die Kirchen wieder eine Kirche werden. Jede behält ihre Meinung, aber sie <b>lernen voneinander</b>.</li>
+</ul>
+<div class="merke">💡 Merke: Ökumene = evangelisch und katholisch gemeinsam. Oikos = Haus.</div>`,
+
+feste:`
+<table class="tab">
+<tr><th>Fest</th><th>Wann?</th><th>Was feiern wir?</th></tr>
+<tr><td><b>Advent</b></td><td>4 Sonntage vor Weihnachten</td><td>Wir bereiten uns auf die Geburt von Jesus vor.</td></tr>
+<tr><td><b>Weihnachten</b></td><td>24. Dezember (Heiligabend)</td><td>Jesus wird geboren.</td></tr>
+<tr><td><b>Dreikönigstag</b> (Epiphanias)</td><td>6. Januar</td><td>Die Heiligen Drei Könige besuchen Jesus an der Krippe.</td></tr>
+<tr><td><b>Karfreitag</b></td><td>Freitag vor Ostern</td><td>Jesus stirbt am Kreuz.</td></tr>
+<tr><td><b>Ostern</b></td><td>im Frühling</td><td>Jesus steht von den Toten auf.</td></tr>
+<tr><td><b>Himmelfahrt</b></td><td>40 Tage nach Ostern</td><td>Jesus steigt zu Gott, seinem Vater, in den Himmel auf.</td></tr>
+<tr><td><b>Pfingsten</b></td><td>50 Tage nach Ostern</td><td>Gottes Geist (Heiliger Geist) kommt zu den Christen.</td></tr>
+<tr><td><b>Erntedank</b></td><td>1. Sonntag im Oktober</td><td>Christen danken Gott für die Ernte.</td></tr>
+<tr><td><b>Reformationstag</b></td><td>31. Oktober</td><td>Martin Luther und seine 95 Thesen (evangelisch).</td></tr>
+<tr><td><b>Ewigkeitssonntag</b> (Totensonntag)</td><td>letzter Sonntag im November</td><td>Wir denken an die Verstorbenen.</td></tr>
+</table>
+<h3 style="font-size:22px;margin-top:16px">📅 Das Kirchenjahr</h3>
+<ul>
+<li>Das normale Jahr beginnt am 1. Januar. Das <b>Kirchenjahr beginnt am 1. Advent</b>.</li>
+<li>Es <b>endet mit dem Ewigkeitssonntag</b> (Totensonntag) im November.</li>
+<li>Weitere Tage: Hl. Barbara (4.12.), Nikolaus (6.12.), Palmsonntag, Gründonnerstag, Fronleichnam, Allerheiligen, Buß- und Bettag (immer ein Mittwoch), St. Martin (11.11.).</li>
+</ul>
+<p><b>Das Kirchenjahr hat 3 Teile:</b></p>
+<div class="drei">
+<div style="background:#dbeafe"><b>1. Weihnachtskreis</b> 🔵<br><small>Advent, Weihnachten, Dreikönigstag</small></div>
+<div style="background:#fde2e1"><b>2. Osterkreis</b> 🔴<br><small>Passionszeit, Palmsonntag, Karfreitag, Ostern, Himmelfahrt, Pfingsten</small></div>
+<div style="background:#fbe0f3"><b>3. Trinitatiszeit</b> 🟣<br><small>Trinitatis bis Ewigkeitssonntag (z. B. Erntedank, Reformationstag, St. Martin)</small></div>
+</div>
+<div class="merke">💡 Merke: Kirchenjahr: Start = 1. Advent, Ende = Ewigkeitssonntag.</div>`,
+
+farben:`
+<p>Jedes Fest im Kirchenjahr hat seine eigene <b>Farbe</b>. Man sieht sie an den <b>Stoff-Tüchern</b> an Altar, Kanzel und Lesepult.</p>
+<ul>
+<li>Der <b>katholische Priester</b> trägt ein buntes <b>Messgewand</b> in der Farbe des Festes.</li>
+<li>Der <b>evangelische Pfarrer</b> trägt einen <b>schwarzen Talar</b>, manchmal mit einer <b>Stola</b> (= Schal) in der Farbe.</li>
+</ul>
+<table class="tab">
+<tr><th>Farbe</th><th>Bedeutung</th><th>Wann?</th></tr>
+<tr><td><span class="farbe" style="background:#fff"></span><b>Weiß</b></td><td>Licht, Reinheit, Fülle</td><td>Feste von <b>Jesus Christus</b> (Weihnachten, Ostern)</td></tr>
+<tr><td><span class="farbe" style="background:#7b3fb3"></span><b>Violett</b></td><td>Buße und Nachdenken</td><td>Vorbereitung: <b>Advent</b> und Zeit vor Ostern</td></tr>
+<tr><td><span class="farbe" style="background:#111"></span><b>Schwarz</b></td><td>Trauer</td><td><b>Karfreitag</b></td></tr>
+<tr><td><span class="farbe" style="background:#d62828"></span><b>Rot</b></td><td>Heiliger Geist, Liebe</td><td><b>Pfingsten</b>, Feste der Kirche</td></tr>
+<tr><td><span class="farbe" style="background:#2e9e4f"></span><b>Grün</b></td><td>Hoffnung, Wachsen</td><td>oft im Jahr, z. B. <b>Erntedank</b></td></tr>
+</table>
+<div class="merke">💡 Eselsbrücke: Weiß = Jesus-Feste · Violett = Warten · Schwarz = Trauer · Rot = Geist & Liebe · Grün = Wachsen</div>`,
+
+ernte:`
+<ul>
+<li>An <b>Erntedank</b> <b>danken</b> wir <b>Gott für die Ernte</b>.</li>
+<li>Wann? Meist am <b>1. Sonntag im Oktober</b>.</li>
+<li>Wir denken auch an <b>Menschen, die zu wenig</b> zum Leben haben.</li>
+<li>Wir sollen gut auf <b>Gottes Schöpfung</b> (die Natur) aufpassen.</li>
+<li>Die Kirche wird mit <b>Blumen, Ähren und Früchten</b> geschmückt.</li>
+<li>Die <b>Erntekrone</b> ist aus <b>Stroh</b> gebunden und hängt im Altarraum.</li>
+<li>Die Winzer feiern das <b>Winzerfest</b>, weil sie für die Trauben-Ernte danken.</li>
+<li>Erntedank gibt es in fast allen Kulturen. Die Israeliten feierten das <b>Laubhüttenfest</b>.</li>
+</ul>
+<div class="merke">💡 Merke: Erntedank = Danke, Gott, für die Ernte! Farbe: Grün.</div>`,
+
+reform:`
+<ul>
+<li>Am <b>31. Oktober</b> feiern evangelische Christen den <b>Reformationstag</b> (Reformation = Erneuerung).</li>
+<li>Im Jahr <b>1517</b> soll <b>Martin Luther</b> seine <b>95 Thesen</b> (wichtige Sätze) an die Tür der <b>Schlosskirche in Wittenberg</b> geschlagen haben.</li>
+<li><b>Damals:</b> Der <b>Papst</b> und die Kirche hatten sehr viel Macht. Der Papst galt als <b>„unfehlbar“</b> (er hat immer Recht). Wer anders dachte, wurde hart bestraft.</li>
+<li><b>Ablasshandel:</b> Wer der Kirche <b>Geld</b> gab, dem wurden die Sünden vergeben. So kamen die Reichen leichter in den Himmel als die Armen. Das fand Luther ungerecht.</li>
+<li><b>Luther</b> war <b>Mönch</b> und <b>Professor</b>. Er sagte:
+  <ul>
+  <li>Die <b>Bibel</b> ist am wichtigsten.</li>
+  <li><b>Gott liebt alle</b> Menschen. Man kann sich nicht freikaufen.</li>
+  <li>Der Gottesdienst soll auf <b>Deutsch</b> sein, nicht auf Latein, damit jeder ihn versteht.</li>
+  </ul></li>
+<li>Luther wurde aus der Kirche <b>ausgeschlossen</b>. Er versteckte sich auf der <b>Wartburg in Eisenach</b>.</li>
+<li>Dort <b>übersetzte er die Bibel ins Deutsche</b>. Dank dem <b>Buchdruck</b> konnte sie jeder lesen.</li>
+<li>Danach <b>spaltete sich die Kirche</b>: Neben der katholischen entstand die <b>evangelische</b> Kirche.</li>
+</ul>
+<div class="merke">💡 Merke: 31.10.1517 · Martin Luther · 95 Thesen · Wittenberg · Bibel auf Deutsch (Wartburg)</div>`,
+
+toten:`
+<ul>
+<li>Der <b>Ewigkeitssonntag</b> heißt auch <b>Totensonntag</b> oder <b>stiller Sonntag</b>.</li>
+<li>Wann? Immer am <b>letzten Sonntag im November</b>. Er ist der <b>letzte Tag des Kirchenjahres</b>.</li>
+<li>Evangelische Christen <b>denken an die Toten</b>. Im Gottesdienst werden die <b>Namen der Verstorbenen</b> vom letzten Jahr vorgelesen und man betet für sie.</li>
+<li>Danach geht man auf den <b>Friedhof</b> zu den Gräbern. Manchmal legt man eine <b>Rose</b> nieder.</li>
+</ul>
+<p><b>Zeichen auf Grabsteinen:</b></p>
+<table class="tab">
+<tr><td>🕊️ Taube</td><td>👼 Engel</td><td>❤️ Herz</td><td>🐑 Lamm</td><td>✝️ Kreuz</td></tr>
+<tr><td>Α Ω Alpha & Omega<br><small>(= Anfang und Ende)</small></td><td>🌳 Baum</td><td>🙏 Betende Hände</td><td>🌹 Rose</td><td>🐟 Fisch</td></tr>
+</table>
+<div class="merke">💡 Merke: Totensonntag = letzter Sonntag im November = Ende vom Kirchenjahr.</div>`,
+
+weih:`
+<ul>
+<li>An <b>Weihnachten</b> erinnern wir uns an die <b>Geburt von Jesus</b>.</li>
+<li><b>24. Dezember</b> = <b>Heiligabend</b>, <b>25. Dezember</b> = 1. Weihnachtstag, <b>26. Dezember</b> = 2. Weihnachtstag.</li>
+<li>Jesus wurde in <b>Bethlehem</b> geboren und lag in einer <b>Krippe</b> im Stall.</li>
+<li>Seine Mutter heißt <b>Maria</b>, sein Vater heißt <b>Josef</b>.</li>
+<li>Ein <b>Engel</b> erzählte den <b>Hirten</b> von der Geburt.</li>
+<li>Ein <b>Stern</b> zeigte den Weg zur Krippe.</li>
+<li>Die <b>Heiligen Drei Könige</b> (Weisen) <b>Kaspar, Melchior und Balthasar</b> brachten <b>Geschenke</b>: Gold, Weihrauch und Myrrhe.</li>
+</ul>
+<div class="merke">💡 Merke: Weihnachten = Geburt Jesu · Bethlehem · Krippe · Maria & Josef</div>`
+};
+
+/* ============ FRAGEN (für Karteikarten, Quiz und Probe) ============ */
+// q = Frage, a = richtige Antwort, f = falsche Antworten
+const FRAGEN = [
+// Kirche
+{t:"kirche",q:"Wie nennt man die Kirche noch?",a:"Gotteshaus",f:["Rathaus","Klosterhaus","Bibelhaus"]},
+{t:"kirche",q:"An welchem Tag ist meistens Gottesdienst?",a:"Sonntag",f:["Montag","Mittwoch","Samstag"]},
+{t:"kirche",q:"Wer leitet den Gottesdienst?",a:"Priester oder Pfarrer/Pfarrerin",f:["der Bürgermeister","der Lehrer","der Organist"]},
+{t:"kirche",q:"Wie heißt der wichtige Tisch vorne in der Kirche?",a:"Altar",f:["Kanzel","Empore","Pult"]},
+{t:"kirche",q:"Wo werden Menschen getauft?",a:"am Taufbecken",f:["an der Orgel","auf der Empore","an der Kanzel"]},
+{t:"kirche",q:"Von wo wird die Predigt gehalten?",a:"von der Kanzel",f:["von der Orgel","vom Taufbecken","von der Sitzbank"]},
+{t:"kirche",q:"Wie heißt das große Musikinstrument mit Pfeifen in der Kirche?",a:"Orgel",f:["Klavier","Trompete","Glocke"]},
+{t:"kirche",q:"Wie heißt das „Obergeschoss“ in der Kirche?",a:"Empore",f:["Keller","Altar","Turm"]},
+{t:"kirche",q:"Was ist der Becher für den Wein in der Kirche?",a:"Kelch",f:["Krug","Taufbecken","Tasse"]},
+{t:"kirche",q:"Welches Buch liegt auf dem Altar?",a:"die Bibel",f:["das Gesetzbuch","das Telefonbuch","das Lexikon"]},
+// Konfessionen
+{t:"konf",q:"Wie nennt man Menschen, die an Jesus Christus glauben?",a:"Christen",f:["Juden","Muslime","Buddhisten"]},
+{t:"konf",q:"Wie nennt man katholisch und evangelisch mit einem Fachwort?",a:"Konfessionen",f:["Religionen","Gemeinden","Gebete"]},
+{t:"konf",q:"Wie nennt man evangelische Christen noch?",a:"Protestanten",f:["Katholiken","Pfarrer","Mönche"]},
+{t:"konf",q:"Vor wie vielen Jahren hat sich die Kirche gespalten?",a:"vor etwa 500 Jahren",f:["vor etwa 50 Jahren","vor etwa 2000 Jahren","vor etwa 100 Jahren"]},
+{t:"konf",q:"Wer war mit vielem in der Kirche nicht einverstanden?",a:"Martin Luther",f:["Martin Luther King","der Heilige Martin","Nikolaus"]},
+{t:"konf",q:"Was haben evangelische UND katholische Christen beide?",a:"Bibel, Taufe und Vaterunser",f:["Papst und Beichte","Konfirmation und Luther","Zölibat und Weihwasser"]},
+{t:"konf",q:"Was gibt es nur bei den Katholiken?",a:"den Papst",f:["die Bibel","die Taufe","die Konfirmation"]},
+{t:"konf",q:"Was gibt es nur bei den Evangelischen?",a:"die Konfirmation",f:["den Papst","die Beichte","das Weihwasser"]},
+{t:"konf",q:"Was ist das Zölibat?",a:"Katholische Priester heiraten nicht.",f:["Ein Gebet","Ein Fest im Mai","Ein Gewand"]},
+{t:"konf",q:"Wo dürfen Frauen Pfarrerin sein?",a:"in der evangelischen Kirche",f:["in der katholischen Kirche","nirgends","nur in Rom"]},
+// Ökumene
+{t:"oekumene",q:"Was bedeutet Ökumene?",a:"Evangelische und katholische Christen machen etwas gemeinsam.",f:["Die Kirchen streiten sich.","Ein Fest im Herbst.","Die Kirche wird geschmückt."]},
+{t:"oekumene",q:"Was bedeutet das griechische Wort „Oikos“?",a:"Haus",f:["Kirche","Gott","Brot"]},
+{t:"oekumene",q:"Welcher Gottesdienst ist oft ökumenisch?",a:"der Einschulungsgottesdienst",f:["die Beichte","die Konfirmation","die Kommunion"]},
+{t:"oekumene",q:"Welches Gebet verbindet alle Christen?",a:"das Vaterunser",f:["das Ave Maria","die 95 Thesen","das Abendgebet"]},
+{t:"oekumene",q:"Werden durch die Ökumene alle Kirchen zu einer Kirche?",a:"Nein, aber sie lernen voneinander.",f:["Ja, sofort.","Ja, in 10 Jahren.","Nein, sie reden nie miteinander."]},
+// Feste
+{t:"feste",q:"Was feiern wir an Weihnachten?",a:"Jesus wird geboren.",f:["Jesus steht von den Toten auf.","Jesus stirbt am Kreuz.","Gottes Geist kommt."]},
+{t:"feste",q:"Was passiert an Karfreitag?",a:"Jesus stirbt am Kreuz.",f:["Jesus wird geboren.","Jesus steigt in den Himmel auf.","Die drei Könige kommen."]},
+{t:"feste",q:"Was feiern wir an Ostern?",a:"Jesus steht von den Toten auf.",f:["Jesus wird geboren.","Wir danken für die Ernte.","Jesus stirbt am Kreuz."]},
+{t:"feste",q:"Was feiern wir an Pfingsten?",a:"Gottes Geist kommt zu den Christen.",f:["Jesus wird geboren.","Jesus steht auf.","Martin Luther"]},
+{t:"feste",q:"Was feiern wir an Himmelfahrt?",a:"Jesus steigt zu Gott in den Himmel auf.",f:["Jesus wird geboren.","Die Ernte.","Jesus stirbt."]},
+{t:"feste",q:"Was ist der Advent?",a:"Die Zeit, in der wir uns auf Jesu Geburt vorbereiten.",f:["Der Geburtstag von Jesus.","Ein Fest im Sommer.","Der Tag nach Ostern."]},
+{t:"feste",q:"Wie viele Sonntage hat der Advent?",a:"4",f:["3","5","7"]},
+{t:"feste",q:"Wann ist der Dreikönigstag?",a:"6. Januar",f:["24. Dezember","6. Dezember","31. Oktober"]},
+{t:"feste",q:"Wie heißt der Dreikönigstag noch?",a:"Epiphanias",f:["Trinitatis","Fronleichnam","Allerheiligen"]},
+{t:"feste",q:"Womit beginnt das Kirchenjahr?",a:"mit dem 1. Advent",f:["am 1. Januar","mit Ostern","mit Weihnachten"]},
+{t:"feste",q:"Womit endet das Kirchenjahr?",a:"mit dem Ewigkeitssonntag",f:["am 31. Dezember","mit Pfingsten","mit dem Reformationstag"]},
+{t:"feste",q:"In welche 3 Teile teilt man das Kirchenjahr?",a:"Weihnachtskreis, Osterkreis, Trinitatiszeit",f:["Frühling, Sommer, Winter","Advent, Ostern, Ernte","Weihnachten, Pfingsten, Luther"]},
+{t:"feste",q:"Wann ist Nikolaus?",a:"6. Dezember",f:["24. Dezember","11. November","6. Januar"]},
+{t:"feste",q:"Wann ist St. Martin?",a:"11. November",f:["31. Oktober","6. Dezember","1. November"]},
+{t:"feste",q:"An welchem Wochentag ist Buß- und Bettag immer?",a:"Mittwoch",f:["Sonntag","Freitag","Montag"]},
+// Farben
+{t:"farben",q:"Welche Farbe hat Advent (Vorbereitung, Nachdenken)?",a:"Violett",f:["Weiß","Grün","Rot"]},
+{t:"farben",q:"Welche Farbe bedeutet Trauer (Karfreitag)?",a:"Schwarz",f:["Violett","Rot","Weiß"]},
+{t:"farben",q:"Welche Farbe hat Pfingsten (Heiliger Geist, Liebe)?",a:"Rot",f:["Grün","Weiß","Schwarz"]},
+{t:"farben",q:"Welche Farbe steht für Hoffnung und Wachsen (Erntedank)?",a:"Grün",f:["Rot","Violett","Schwarz"]},
+{t:"farben",q:"Welche Farbe haben die Feste von Jesus (Licht, Reinheit)?",a:"Weiß",f:["Schwarz","Grün","Violett"]},
+{t:"farben",q:"Was trägt der evangelische Pfarrer?",a:"einen schwarzen Talar",f:["ein buntes Messgewand","eine Krone","einen weißen Kittel"]},
+{t:"farben",q:"Was ist eine Stola?",a:"ein Schal in der Farbe des Festes",f:["ein Gebetbuch","ein Kerzenständer","ein Altar"]},
+{t:"farben",q:"Was trägt der katholische Priester?",a:"ein Messgewand in der Farbe des Festes",f:["einen schwarzen Talar","einen Anzug","eine Krone"]},
+// Erntedank
+{t:"ernte",q:"Wofür danken wir an Erntedank?",a:"für die Ernte",f:["für die Geschenke","für die Ferien","für den Schnee"]},
+{t:"ernte",q:"Wann ist Erntedank meistens?",a:"am 1. Sonntag im Oktober",f:["am 24. Dezember","im Frühling","am letzten Sonntag im November"]},
+{t:"ernte",q:"Woraus ist die Erntekrone gebunden?",a:"aus Stroh",f:["aus Gold","aus Papier","aus Holz"]},
+{t:"ernte",q:"Womit wird die Kirche an Erntedank geschmückt?",a:"mit Blumen, Ähren und Früchten",f:["mit Christbaumkugeln","mit Ostereiern","mit Luftballons"]},
+{t:"ernte",q:"An wen denken wir an Erntedank auch?",a:"an Menschen, die zu wenig zum Leben haben",f:["an Martin Luther","an den Papst","an die Heiligen Drei Könige"]},
+{t:"ernte",q:"Welches Fest feiern die Winzer?",a:"das Winzerfest",f:["das Laubhüttenfest","Fronleichnam","Pfingsten"]},
+// Reformation
+{t:"reform",q:"Wann ist der Reformationstag?",a:"31. Oktober",f:["1. November","24. Dezember","11. November"]},
+{t:"reform",q:"Was bedeutet Reformation?",a:"Erneuerung",f:["Erntefest","Geburt","Trauer"]},
+{t:"reform",q:"In welchem Jahr hat Luther seine Thesen angeschlagen?",a:"1517",f:["1715","2017","1945"]},
+{t:"reform",q:"Wie viele Thesen hat Luther geschrieben?",a:"95",f:["10","59","100"]},
+{t:"reform",q:"An welche Tür hat Luther die Thesen geschlagen?",a:"Schlosskirche in Wittenberg",f:["Dom in Köln","Wartburg in Eisenach","Petersdom in Rom"]},
+{t:"reform",q:"Was war der Ablasshandel?",a:"Man gab der Kirche Geld, dann wurden die Sünden vergeben.",f:["Man tauschte Bibeln.","Man verkaufte Kerzen.","Man spendete Essen für Arme."]},
+{t:"reform",q:"Was bedeutet „unfehlbar“?",a:"Er hat immer Recht.",f:["Er ist sehr reich.","Er kann fliegen.","Er ist sehr alt."]},
+{t:"reform",q:"In welcher Sprache sollte der Gottesdienst nach Luther sein?",a:"Deutsch",f:["Latein","Griechisch","Englisch"]},
+{t:"reform",q:"Wo versteckte sich Luther?",a:"auf der Wartburg in Eisenach",f:["in Wittenberg","in Rom","in Bethlehem"]},
+{t:"reform",q:"Was machte Luther auf der Wartburg?",a:"Er übersetzte die Bibel ins Deutsche.",f:["Er baute eine Kirche.","Er wurde Papst.","Er schrieb ein Kochbuch."]},
+{t:"reform",q:"Was war Luther von Beruf?",a:"Mönch und Professor",f:["Bäcker und Bauer","Papst und König","Ritter"]},
+{t:"reform",q:"Was half, dass viele die Bibel lesen konnten?",a:"der Buchdruck",f:["das Internet","das Fernsehen","das Telefon"]},
+// Totensonntag
+{t:"toten",q:"Wann ist der Totensonntag?",a:"am letzten Sonntag im November",f:["am 1. November","am 1. Advent","am 31. Oktober"]},
+{t:"toten",q:"Wie heißt der Totensonntag noch?",a:"Ewigkeitssonntag",f:["Palmsonntag","Trinitatis","Gründonnerstag"]},
+{t:"toten",q:"Woran denken Christen am Totensonntag?",a:"an die Verstorbenen",f:["an die Geburt Jesu","an die Ernte","an Martin Luther"]},
+{t:"toten",q:"Wohin geht man nach dem Gottesdienst am Totensonntag?",a:"auf den Friedhof",f:["in die Schule","auf den Markt","nach Hause zum Feiern"]},
+{t:"toten",q:"Was bedeuten Alpha und Omega (Α Ω)?",a:"Anfang und Ende",f:["Liebe und Hoffnung","Himmel und Erde","Tag und Nacht"]},
+{t:"toten",q:"Welches Zeichen findet man auf Grabsteinen?",a:"Taube, Engel, Kreuz, Fisch",f:["Schneemann, Stern, Mond","Auto, Haus, Ball","Krone, Schwert, Schild"]},
+// Weihnachten
+{t:"weih",q:"Wann ist Heiligabend?",a:"24. Dezember",f:["25. Dezember","6. Januar","6. Dezember"]},
+{t:"weih",q:"Wann ist der 1. Weihnachtstag?",a:"25. Dezember",f:["24. Dezember","26. Dezember","1. Januar"]},
+{t:"weih",q:"In welcher Stadt wurde Jesus geboren?",a:"Bethlehem",f:["Jerusalem","Rom","Wittenberg"]},
+{t:"weih",q:"Worin lag Jesus?",a:"in einer Krippe",f:["in einem Bett","in einer Wiege","in einem Korb"]},
+{t:"weih",q:"Wie heißen die Eltern von Jesus?",a:"Maria und Josef",f:["Anna und Peter","Maria und Martin","Eva und Adam"]},
+{t:"weih",q:"Wer hat den Hirten von der Geburt erzählt?",a:"ein Engel",f:["ein König","ein Stern","Josef"]},
+{t:"weih",q:"Was zeigte den Weg zur Krippe?",a:"ein Stern",f:["ein Engel","eine Laterne","der Mond"]},
+{t:"weih",q:"Wie heißen die Heiligen Drei Könige?",a:"Kaspar, Melchior und Balthasar",f:["Martin, Nikolaus und Josef","Peter, Paul und Johannes","Kaspar, Martin und Luther"]},
+{t:"weih",q:"Was brachten die drei Könige mit?",a:"Geschenke: Gold, Weihrauch und Myrrhe",f:["Brot und Wein","Spielzeug","Blumen"]}
+];
+
+/* ============ ZUSTAND ============ */
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let sterne = +(LS.get("rel_sterne")||0);
+let gewaehlt = new Set(THEMEN.map(t=>t.id));
+let fehler = JSON.parse(LS.get("rel_fehler")||"{}"); // q -> Anzahl
+const $ = s=>document.querySelector(s);
+const app = ()=>$("#app");
+function speichern(){LS.set("rel_sterne",sterne);LS.set("rel_fehler",JSON.stringify(fehler));$("#sterne").textContent="⭐ "+sterne}
+function mischen(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function themaName(id){return THEMEN.find(t=>t.id===id).name}
+function auswahl(){return FRAGEN.filter(f=>gewaehlt.has(f.t))}
+
+/* ============ STARTSEITE ============ */
+function startseite(){
+  const fCount=Object.keys(fehler).length;
+  app().innerHTML=`
+  <h2>1. Was möchtest du lernen?</h2>
+  <p class="hinweis">Tippe Themen an, um sie an- oder auszuschalten.</p>
+  <div class="chips">
+    <button class="chip" onclick="alleThemen(true)">✅ Alle</button>
+    <button class="chip" onclick="alleThemen(false)">⬜ Keine</button>
+    ${THEMEN.map(t=>`<button class="chip ${gewaehlt.has(t.id)?"an":""}" onclick="toggle('${t.id}')">${t.name}</button>`).join("")}
+  </div>
+  <h2>2. Wie möchtest du lernen?</h2>
+  <div class="modi">
+    <button class="modus" onclick="lernzettel()"><span class="ic">📖</span><b>Lernzettel</b><small>Alles kurz und einfach zum Lesen</small></button>
+    <button class="modus" onclick="karteikarten()"><span class="ic">🃏</span><b>Karteikarten</b><small>Frage lesen, umdrehen, merken</small></button>
+    <button class="modus" onclick="quiz(false)"><span class="ic">❓</span><b>Quiz</b><small>Die richtige Antwort finden</small></button>
+    <button class="modus" onclick="quiz(true)"><span class="ic">📝</span><b>Probe-Test</b><small>20 gemischte Fragen mit Note</small></button>
+    ${fCount?`<button class="modus" onclick="fehlerUeben()"><span class="ic">🔁</span><b>Fehler üben</b><small>${fCount} Fragen, die noch falsch waren</small></button>`:""}
+  </div>`;
+}
+function toggle(id){gewaehlt.has(id)?gewaehlt.delete(id):gewaehlt.add(id);startseite()}
+function alleThemen(an){gewaehlt=new Set(an?THEMEN.map(t=>t.id):[]);startseite()}
+function leer(){if(!gewaehlt.size){try{alert("Bitte wähle mindestens ein Thema aus.")}catch(e){}return true}return false}
+function zurueck(extra=""){return `<div class="leiste"><button class="btn grau klein" onclick="startseite()">⬅ Zurück</button>${extra}</div>`}
+
+/* ============ LERNZETTEL ============ */
+function lernzettel(){
+  if(leer())return;
+  app().innerHTML=zurueck(`<button class="btn klein" onclick="try{window.print()}catch(e){}">🖨️ Drucken</button>`)+
+   THEMEN.filter(t=>gewaehlt.has(t.id)).map(t=>`<div class="zettel"><h3>${t.name}</h3>${ZETTEL[t.id]}</div>`).join("")+
+   `<div class="mitte keindruck"><button class="btn" onclick="karteikarten()">🃏 Jetzt mit Karteikarten üben</button><button class="btn gruen" onclick="quiz(false)">❓ Quiz starten</button></div>`;
+  scrollTo(0,0);
+}
+
+/* ============ KARTEIKARTEN ============ */
+let karten=[],kIdx=0;
+function karteikarten(liste){
+  if(!liste&&leer())return;
+  karten=mischen(liste||auswahl());kIdx=0;zeigeKarte();
+}
+function zeigeKarte(){
+  if(kIdx>=karten.length){
+    app().innerHTML=zurueck()+`<div class="box" style="text-align:center"><div class="note">🎉</div><h2>Alle Karten geschafft!</h2><div class="mitte"><button class="btn" onclick="karteikarten()">Nochmal</button><button class="btn gruen" onclick="quiz(false)">Quiz starten</button></div></div>`;return;
+  }
+  const k=karten[kIdx];
+  app().innerHTML=zurueck(`<div class="fortschritt"><div style="width:${kIdx/karten.length*100}%"></div></div><b>${kIdx+1} / ${karten.length}</b>`)+`
+  <div class="flip" id="flip" onclick="this.classList.toggle('um')"><div class="flip-in">
+    <div class="seite vorne"><span class="kapitel">${themaName(k.t)}</span>${k.q}<small>👆 Tippen zum Umdrehen</small></div>
+    <div class="seite hinten">${k.a}</div>
+  </div></div>
+  <div class="mitte"><button class="btn rot" onclick="karteWeiter(false)">🤔 Wusste ich nicht</button><button class="btn gruen" onclick="karteWeiter(true)">😊 Wusste ich</button></div>`;
+}
+function karteWeiter(gewusst){
+  const k=karten[kIdx];
+  if(gewusst){sterne++;delete fehler[k.q]}else{fehler[k.q]=(fehler[k.q]||0)+1;karten.push(k)}
+  speichern();kIdx++;zeigeKarte();
+}
+
+/* ============ QUIZ / PROBE ============ */
+let qListe=[],qIdx=0,qRichtig=0,qProbe=false,qFalsch=[];
+function quiz(probe,liste){
+  if(!liste&&leer())return;
+  qProbe=probe;qIdx=0;qRichtig=0;qFalsch=[];
+  let l=mischen(liste||auswahl());
+  if(probe)l=l.slice(0,20);
+  qListe=l.map(f=>({...f,opts:mischen([f.a,...f.f])}));
+  zeigeFrage();
+}
+function zeigeFrage(){
+  if(qIdx>=qListe.length)return ergebnis();
+  const f=qListe[qIdx];
+  app().innerHTML=zurueck(`<div class="fortschritt"><div style="width:${qIdx/qListe.length*100}%"></div></div><b>${qIdx+1} / ${qListe.length}</b>`)+`
+  <div class="box"><span class="kapitel">${themaName(f.t)}</span>
+  <div class="frage">${f.q}</div>
+  <div class="antworten">${f.opts.map((o,i)=>`<button class="antw" onclick="antworte(${i})">${o}</button>`).join("")}</div>
+  <div id="fb"></div></div>`;
+}
+function antworte(i){
+  const f=qListe[qIdx];const btns=document.querySelectorAll(".antw");
+  if(btns[0].disabled)return;
+  btns.forEach(b=>b.disabled=true);
+  const ok=f.opts[i]===f.a;
+  btns.forEach((b,j)=>{if(f.opts[j]===f.a)b.classList.add("richtig")});
+  if(ok){qRichtig++;sterne++;delete fehler[f.q]}else{btns[i].classList.add("falsch");fehler[f.q]=(fehler[f.q]||0)+1;qFalsch.push(f)}
+  speichern();
+  $("#fb").innerHTML=`<div class="feedback ${ok?"ok":"nein"}">${ok?"✅ Richtig! Super!":"❌ Leider falsch. Richtig ist: <b>"+f.a+"</b>"}</div>
+  <div class="mitte"><button class="btn" onclick="qIdx++;zeigeFrage()">Weiter ➡</button></div>`;
+}
+function note(p){return p>=.92?1:p>=.81?2:p>=.67?3:p>=.50?4:p>=.30?5:6}
+function ergebnis(){
+  const n=qListe.length,p=qRichtig/n,nt=note(p);
+  const smiley=["","🏆","😃","🙂","😐","😟","😢"][nt];
+  app().innerHTML=zurueck()+`<div class="box" style="text-align:center">
+   <div class="note">${smiley}</div>
+   <h2>${qRichtig} von ${n} richtig</h2>
+   ${qProbe?`<p style="font-size:28px">Note: <b>${nt}</b></p>`:""}
+   <p>${p===1?"Perfekt! Du bist bereit für die Probe! 🎉":p>=.8?"Sehr gut! Nur noch ein bisschen üben.":"Lies die Fehler nochmal durch und übe sie."}</p>
+   ${qFalsch.length?`<div style="text-align:left"><h3>Das solltest du dir nochmal anschauen:</h3><ul class="fehlerliste">${qFalsch.map(f=>`<li>${f.q}<br>👉 <b>${f.a}</b></li>`).join("")}</ul></div>`:""}
+   <div class="mitte">${qFalsch.length?`<button class="btn rot" onclick="quiz(false,qFalsch)">🔁 Fehler nochmal</button>`:""}
+   <button class="btn" onclick="quiz(${qProbe})">Neu starten</button><button class="btn grau" onclick="lernzettel()">📖 Lernzettel</button></div></div>`;
+}
+function fehlerUeben(){
+  const l=FRAGEN.filter(f=>fehler[f.q]);
+  if(!l.length){startseite();return}
+  quiz(false,l);
+}
+
+speichern();startseite();
+</script>
+</body>
+</html>
